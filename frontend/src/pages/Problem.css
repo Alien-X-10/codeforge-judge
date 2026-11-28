@@ -1,0 +1,2372 @@
+/* =========================================================
+   NEXUS — PROBLEM PAGE
+   FULL-WIDTH CODING WORKSPACE
+========================================================= */
+
+.problem-page {
+  --nexus-bg: #0b0f17;
+  --nexus-workspace: #111827;
+  --nexus-workspace-deep: #0e1521;
+  --nexus-panel: #101823;
+  --nexus-panel-light: #151e2c;
+  --nexus-panel-hover: #192335;
+
+  --nexus-border: rgba(148, 163, 184, 0.13);
+  --nexus-border-strong: rgba(148, 163, 184, 0.22);
+
+  --nexus-purple: #635bff;
+  --nexus-purple-light: #817aff;
+  --nexus-purple-dark: #5148e8;
+
+  --nexus-text: #f4f5f7;
+  --nexus-text-secondary: #b2bccb;
+  --nexus-muted: #778397;
+
+  width: 100vw !important;
+  max-width: none !important;
+
+  /*
+    This removes the centered-container limitation
+    coming from MainLayout.
+  */
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+
+  min-height: calc(100vh - 68px);
+
+  padding: 18px 22px 60px;
+
+  color: var(--nexus-text);
+
+  background:
+    radial-gradient(
+      circle at 5% 0%,
+      rgba(99, 91, 255, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 95% 10%,
+      rgba(99, 91, 255, 0.07),
+      transparent 25%
+    ),
+    linear-gradient(
+      180deg,
+      #0d121c 0%,
+      #0b1018 100%
+    );
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   GLOBAL BOX SIZING
+========================================================= */
+
+.problem-page *,
+.problem-page *::before,
+.problem-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   BUTTON / INPUT TRANSITIONS
+========================================================= */
+
+.problem-page button,
+.problem-page select,
+.problem-page textarea {
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.problem-page > .flex.items-center.justify-between {
+  width: 100% !important;
+  max-width: none !important;
+
+  margin: 0 0 18px;
+
+  padding: 0 4px 16px;
+
+  border-bottom:
+    1px solid
+    rgba(148, 163, 184, 0.09);
+}
+
+
+/* Back button */
+
+.problem-page
+  > .flex.items-center.justify-between
+  .btn-ghost {
+  color: #9aa5b7;
+}
+
+.problem-page
+  > .flex.items-center.justify-between
+  .btn-ghost:hover {
+  color: #c1bdff;
+
+  background:
+    rgba(99, 91, 255, 0.08);
+
+  transform:
+    translateX(-2px);
+}
+
+
+/* Favorite */
+
+.problem-page
+  > .flex.items-center.justify-between
+  .btn-warning {
+  color: #ffd66b;
+
+  background:
+    rgba(245, 158, 11, 0.08);
+
+  border-color:
+    rgba(245, 158, 11, 0.25);
+
+  box-shadow:
+    0 0 25px
+    rgba(245, 158, 11, 0.07);
+}
+
+
+/* =========================================================
+   MAIN WORKSPACE
+========================================================= */
+
+.problem-page > .problem-workspace-grid {
+  width: 100% !important;
+  max-width: none !important;
+
+  margin: 0 !important;
+
+  display: grid;
+
+  /*
+    LEFT | RESIZER | RIGHT
+    Default 46% / 54% split, dynamically adjusted via drag handle.
+  */
+
+  grid-template-columns:
+    minmax(0, calc((100% - 16px) * var(--workspace-left-ratio, 0.46)))
+    16px
+    minmax(0, 1fr);
+
+  gap: 0;
+
+  align-items: stretch;
+
+  min-height: 760px;
+
+  padding: 0;
+
+  background: transparent;
+}
+
+
+/* =========================================================
+   MAIN CARDS
+========================================================= */
+
+.problem-page .card {
+  position: relative;
+
+  width: 100%;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 27, 42, 0.98),
+      rgba(13, 21, 33, 0.98)
+    );
+
+  border:
+    1px solid
+    var(--nexus-border);
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 20px 55px
+    rgba(0, 0, 0, 0.20),
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.018);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   CARD TOP GLOW
+========================================================= */
+
+.problem-page .card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 8%;
+  right: 8%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(99, 91, 255, 0.42),
+      transparent
+    );
+
+  opacity: 0.7;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   LEFT PROBLEM CARD
+========================================================= */
+
+.problem-page .problem-left-card {
+  width: 100%;
+
+  min-height: 760px;
+
+  height: 100%;
+}
+
+.problem-page .problem-left-card > .p-6 {
+  padding: 28px;
+}
+
+
+/* =========================================================
+   RIGHT CODE CARD
+========================================================= */
+
+.problem-page .problem-right-card {
+  width: 100%;
+
+  min-height: 760px;
+
+  height: 100%;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 24, 38, 0.99),
+      rgba(10, 18, 29, 0.99)
+    );
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.problem-page h1 {
+  font-size: 34px;
+
+  line-height: 1.12;
+
+  letter-spacing: -0.035em;
+
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      110deg,
+      #ffffff 15%,
+      #dedcff 60%,
+      #8b87ff
+    );
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+/* =========================================================
+   HEADINGS
+========================================================= */
+
+.problem-page h2 {
+  color: #f4f5f7;
+
+  font-weight: 750;
+
+  letter-spacing: -0.025em;
+}
+
+.problem-page h3 {
+  color: #e9edf4;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.problem-page h1 + p {
+  max-width: 920px;
+
+  margin-top: 14px;
+
+  color: var(--nexus-text-secondary);
+
+  font-size: 15px;
+
+  line-height: 1.85;
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.problem-page .badge {
+  border-radius: 7px;
+
+  font-size: 13.5px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+
+  height: auto;
+
+  padding: 5px 12px;
+}
+
+.problem-page .badge:not(.badge-primary) {
+  font-size: 15.5px;
+  padding: 6px 14px;
+}
+
+
+/* Easy / success */
+
+.problem-page .badge-success {
+  color: #5ee889;
+
+  background:
+    rgba(34, 197, 94, 0.09);
+
+  border-color:
+    rgba(34, 197, 94, 0.22);
+
+  box-shadow:
+    0 0 16px
+    rgba(34, 197, 94, 0.05);
+}
+
+
+/* Medium */
+
+.problem-page .badge-warning {
+  color: #ffc45c;
+
+  background:
+    rgba(245, 158, 11, 0.09);
+
+  border-color:
+    rgba(245, 158, 11, 0.22);
+}
+
+
+/* Hard */
+
+.problem-page .badge-error {
+  color: #ff7c7c;
+
+  background:
+    rgba(239, 68, 68, 0.09);
+
+  border-color:
+    rgba(239, 68, 68, 0.22);
+}
+
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.problem-page .badge-outline {
+  color: #8995a8;
+
+  background:
+    rgba(255, 255, 255, 0.018);
+
+  border-color:
+    rgba(148, 163, 184, 0.18);
+}
+
+.problem-page .badge-outline:hover {
+  color: #b4b0ff;
+
+  border-color:
+    rgba(99, 91, 255, 0.42);
+
+  background:
+    rgba(99, 91, 255, 0.07);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =========================================================
+   SOLVED LABEL
+========================================================= */
+
+.problem-page
+  .text-success.font-semibold {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 7px;
+
+  background:
+    rgba(34, 197, 94, 0.07);
+
+  border:
+    1px solid
+    rgba(34, 197, 94, 0.13);
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   CONTENT SECTIONS
+========================================================= */
+
+.problem-page .problem-left-card h2 {
+  margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   CONTENT / EXAMPLE CARDS
+========================================================= */
+
+.problem-page .bg-base-200 {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(24, 35, 51, 0.98),
+      rgba(17, 27, 41, 0.98)
+    );
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.09);
+}
+
+.problem-page .bg-base-200:hover {
+  border-color:
+    rgba(99, 91, 255, 0.20);
+}
+
+
+/* =========================================================
+   CODE BLOCKS
+========================================================= */
+
+.problem-page pre {
+  border-radius: 8px;
+
+  font-family:
+    "JetBrains Mono",
+    "Fira Code",
+    Consolas,
+    monospace;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+.problem-page .bg-base-300 {
+  background:
+    linear-gradient(
+      145deg,
+      #0a1019,
+      #0d1520
+    );
+
+  border:
+    1px solid
+    #263347;
+
+  color: #c7d0df;
+}
+
+.problem-page pre::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.problem-page pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.problem-page pre::-webkit-scrollbar-thumb {
+  background: #2b3547;
+
+  border-radius: 99px;
+}
+
+
+/* =========================================================
+   HINTS / SOLUTION
+========================================================= */
+
+.problem-page .collapse {
+  background:
+    linear-gradient(
+      145deg,
+      #121d2b,
+      #0f1825
+    );
+
+  border:
+    1px solid
+    #29384d;
+
+  border-radius: 9px;
+}
+
+.problem-page .collapse:hover {
+  border-color:
+    rgba(99, 91, 255, 0.32);
+}
+
+.problem-page .collapse-title {
+  color: #dce2eb;
+
+  font-weight: 650;
+}
+
+.problem-page .collapse-content {
+  color: #a8b2c2;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.problem-page .btn {
+  min-height: 40px;
+
+  border-radius: 8px;
+
+  font-size: 14.5px;
+
+  font-weight: 650;
+
+  letter-spacing: -0.005em;
+}
+
+.problem-page .btn-sm {
+  min-height: 38px;
+  font-size: 14px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.problem-page .btn-xs {
+  min-height: 30px;
+  font-size: 13px;
+}
+
+
+/* Primary */
+
+.problem-page .btn-primary {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #665fff,
+      #5148e8
+    );
+
+  border:
+    1px solid
+    rgba(151, 147, 255, 0.2);
+
+  box-shadow:
+    0 8px 24px
+    rgba(81, 72, 232, 0.18);
+}
+
+.problem-page .btn-primary:hover {
+  transform:
+    translateY(-1px);
+
+  filter:
+    brightness(1.08);
+
+  box-shadow:
+    0 12px 30px
+    rgba(81, 72, 232, 0.28);
+}
+
+
+/* Outline */
+
+.problem-page .btn-outline {
+  color: #aeb8c8;
+
+  background:
+    rgba(255, 255, 255, 0.018);
+
+  border-color:
+    #344054;
+}
+
+.problem-page .btn-outline:hover {
+  color: #c8c5ff;
+
+  background:
+    rgba(99, 91, 255, 0.07);
+
+  border-color:
+    rgba(99, 91, 255, 0.5);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* Ghost */
+
+.problem-page .btn-ghost {
+  color: #8e99aa;
+}
+
+.problem-page .btn-ghost:hover {
+  color: #d3d8e1;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+}
+
+
+/* =========================================================
+   CODE EDITOR PANEL
+========================================================= */
+
+.problem-page .lg\:sticky {
+  top: 86px;
+
+  position: sticky;
+
+  min-height: 760px;
+}
+
+.problem-page
+  .lg\:sticky
+  > .p-6 {
+  padding: 22px;
+
+  min-height: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+
+/* =========================================================
+   EDITOR HEADER
+========================================================= */
+
+.problem-page
+  .lg\:sticky
+  h2 {
+  font-size: 18px;
+
+  font-weight: 750;
+}
+
+.problem-page
+  .lg\:sticky
+  .text-xs {
+  color: #7f8b9d;
+}
+
+
+/* =========================================================
+   LANGUAGE SELECT
+========================================================= */
+
+.problem-page .select {
+  min-height: 40px;
+
+  color: #cbd4e2;
+
+  background:
+    linear-gradient(
+      145deg,
+      #111c2a,
+      #0d1723
+    );
+
+  border-color:
+    #303f54;
+
+  border-radius: 8px;
+}
+
+.problem-page .select:hover {
+  border-color:
+    #4b5970;
+}
+
+.problem-page .select:focus {
+  outline: none;
+
+  border-color:
+    var(--nexus-purple);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(99, 91, 255, 0.10);
+}
+
+
+/* =========================================================
+   MONACO / CODE EDITOR
+========================================================= */
+
+.problem-page
+  .problem-editor-frame {
+  flex: 1;
+
+  min-height: 240px;
+
+  border-color:
+    #29394e !important;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 15px 40px
+    rgba(0, 0, 0, 0.30);
+
+  background:
+    #0c1521 !important;
+}
+
+.problem-page
+  .problem-editor-frame
+  > div {
+  min-height: 100%;
+}
+
+
+/* =========================================================
+   EDITOR SETTINGS POPUP
+========================================================= */
+
+.problem-page .absolute.right-0 {
+  background:
+    linear-gradient(
+      145deg,
+      #172233,
+      #101a27
+    ) !important;
+
+  border-color:
+    #303f54 !important;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 25px 55px
+    rgba(0, 0, 0, 0.45) !important;
+
+  backdrop-filter:
+    blur(16px);
+}
+
+
+/* =========================================================
+   DRAFT NOTICE
+========================================================= */
+
+.problem-page .alert-info {
+  color: #a9cbff;
+
+  background:
+    rgba(59, 130, 246, 0.07);
+
+  border:
+    1px solid
+    rgba(59, 130, 246, 0.20);
+
+  border-radius: 9px;
+}
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.problem-page .textarea {
+  color: #e5e9f0;
+
+  background:
+    #0c1521;
+
+  border-color:
+    #303f54;
+
+  border-radius: 9px;
+
+  font-family:
+    "JetBrains Mono",
+    "Fira Code",
+    Consolas,
+    monospace;
+
+  line-height: 1.65;
+
+  resize: vertical;
+}
+
+.problem-page .textarea::placeholder {
+  color: #5d6a7e;
+}
+
+.problem-page .textarea:focus {
+  outline: none;
+
+  border-color:
+    var(--nexus-purple);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(99, 91, 255, 0.10);
+}
+
+
+/* =========================================================
+   RESULT PANEL
+========================================================= */
+
+.problem-page
+  .border-base-300 {
+  border-color:
+    #29394e;
+}
+
+.problem-page .text-success {
+  color: #55e184;
+}
+
+.problem-page .text-error {
+  color: #ff7373;
+}
+
+.problem-page .text-warning {
+  color: #ffbd5c;
+}
+
+
+/* =========================================================
+   RESULT STATUS
+========================================================= */
+
+.problem-page
+  .text-lg.font-semibold.mt-4 {
+  padding: 11px 14px;
+
+  border-radius: 9px;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.045);
+}
+
+
+/* =========================================================
+   RESULT SUMMARY
+========================================================= */
+
+.problem-page
+  .grid.grid-cols-3
+  > div {
+  background:
+    #0d1723 !important;
+
+  border:
+    1px solid
+    #26364b;
+
+  border-radius: 9px;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.problem-page
+  .grid.grid-cols-3
+  > div:hover {
+  border-color:
+    rgba(99, 91, 255, 0.25);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* =========================================================
+   SUBMISSIONS TABLE
+========================================================= */
+
+.problem-page table {
+  width: 100%;
+
+  border-collapse: separate;
+
+  border-spacing: 0;
+
+  overflow: hidden;
+}
+
+.problem-page table thead {
+  background:
+    #0c1521;
+}
+
+.problem-page table th {
+  padding-top: 13px;
+  padding-bottom: 13px;
+
+  color: #738095;
+
+  font-size: 12.5px;
+
+  font-weight: 750;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+
+  border-bottom:
+    1px solid
+    #28384c;
+}
+
+.problem-page table td {
+  color: #b7c0cf;
+
+  border-bottom:
+    1px solid
+    rgba(255, 255, 255, 0.035);
+}
+
+.problem-page table tbody tr {
+  transition:
+    background 0.18s ease;
+}
+
+.problem-page table tbody tr:hover {
+  background:
+    rgba(99, 91, 255, 0.045);
+}
+
+.problem-page table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.problem-page .problem-submissions-table th {
+  padding: 10px 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.problem-page .problem-submissions-table td {
+  padding: 10px 6px;
+  font-size: 13.5px !important;
+  vertical-align: middle;
+}
+
+.problem-page .problem-submissions-table th:first-child,
+.problem-page .problem-submissions-table td:first-child {
+  padding-left: 8px;
+}
+
+.problem-page .problem-submissions-table th:last-child,
+.problem-page .problem-submissions-table td:last-child {
+  padding-right: 8px;
+  text-align: right;
+}
+
+.problem-page .submission-status-cell {
+  display: inline-block;
+  line-height: 1.3;
+}
+
+.problem-page .submission-date-cell {
+  font-size: 12.5px !important;
+  line-height: 1.3;
+  color: #94a3b8;
+  min-width: 78px;
+}
+
+.problem-page .problem-submissions-table tbody tr.submission-row-active {
+  background: rgba(99, 91, 255, 0.12);
+}
+
+
+/* =========================================================
+   DISCUSSION
+========================================================= */
+
+.problem-page
+  .space-y-4
+  > .border {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 30, 45, 0.98),
+      rgba(14, 22, 34, 0.98)
+    );
+
+  border-color:
+    #29394e !important;
+
+  border-radius: 11px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.problem-page
+  .space-y-4
+  > .border:hover {
+  border-color:
+    rgba(99, 91, 255, 0.30) !important;
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 12px 30px
+    rgba(0, 0, 0, 0.20);
+}
+
+
+/* =========================================================
+   DISCUSSION AVATAR
+========================================================= */
+
+.problem-page
+  .avatar
+  .bg-primary {
+  background:
+    linear-gradient(
+      135deg,
+      #635bff,
+      #4941d9
+    ) !important;
+
+  box-shadow:
+    0 0 18px
+    rgba(99, 91, 255, 0.18);
+}
+
+
+/* =========================================================
+   DISCUSSION TEXT
+========================================================= */
+
+.problem-page
+  .text-base-content\/90 {
+  color: #c5ccd8;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   PREVIOUS / NEXT
+========================================================= */
+
+.problem-page
+  > .flex.items-center.justify-between.mt-6 {
+  width: 100% !important;
+  max-width: none !important;
+
+  margin-left: 0;
+  margin-right: 0;
+
+  padding-top: 14px;
+}
+
+
+/* =========================================================
+   SCROLLBARS
+========================================================= */
+
+.problem-page ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.problem-page ::-webkit-scrollbar-track {
+  background:
+    #090f18;
+}
+
+.problem-page ::-webkit-scrollbar-thumb {
+  background:
+    #29394d;
+
+  border-radius: 99px;
+}
+
+.problem-page ::-webkit-scrollbar-thumb:hover {
+  background:
+    #3a4a61;
+}
+
+
+/* =========================================================
+   FULLSCREEN EDITOR
+========================================================= */
+
+.problem-page
+  .w-screen.h-screen {
+  background:
+    #0b1420 !important;
+}
+
+.problem-page
+  .w-screen.h-screen
+  > .p-6 {
+  height: 100%;
+}
+
+
+/* =========================================================
+   ENTRY ANIMATION
+========================================================= */
+
+@keyframes nexusProblemEnter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+.problem-page > .problem-workspace-grid {
+  animation:
+    nexusProblemEnter
+    0.35s
+    ease
+    both;
+}
+
+
+/* =========================================================
+   FOCUS STATES
+========================================================= */
+
+.problem-page
+  button:focus-visible,
+.problem-page
+  select:focus-visible,
+.problem-page
+  textarea:focus-visible {
+  outline:
+    2px solid
+    rgba(99, 91, 255, 0.65);
+
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .problem-page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .problem-page > .problem-workspace-grid {
+    min-height: 680px;
+  }
+
+  .problem-page .problem-left-card > .p-6,
+  .problem-page .problem-right-card > .p-6 {
+    padding: 22px;
+  }
+
+  .problem-page .problem-left-card,
+  .problem-page .problem-right-card {
+    min-height: 680px;
+  }
+
+  .problem-page
+    .problem-editor-frame {
+    min-height: 450px;
+
+    height: 450px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .problem-page {
+    width: 100vw !important;
+
+    margin-left:
+      calc(50% - 50vw) !important;
+
+    margin-right:
+      calc(50% - 50vw) !important;
+
+    padding:
+      14px
+      10px
+      45px;
+  }
+
+  .problem-page h1 {
+    font-size: 25px;
+  }
+
+  .problem-page .card {
+    border-radius: 12px;
+  }
+
+  .problem-page > .problem-workspace-grid {
+    grid-template-columns: 1fr !important;
+
+    min-height: auto;
+
+    gap: 14px;
+
+    padding: 0;
+  }
+
+  .problem-page .problem-split-resizer {
+    display: none;
+  }
+
+  .problem-page .problem-left-card,
+  .problem-page .problem-right-card {
+    min-height: auto;
+
+    height: auto;
+  }
+
+  .problem-page .problem-left-card > .p-6,
+  .problem-page .problem-right-card > .p-6 {
+    padding: 18px;
+  }
+
+  .problem-page
+    .problem-editor-frame {
+    min-height: 420px;
+
+    height: 420px;
+
+    flex: none;
+  }
+
+  .problem-page table {
+    min-width: 800px;
+  }
+
+  .problem-page
+    > .flex.items-center.justify-between.mt-6 {
+    padding:
+      0
+      4px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+  .problem-page .btn {
+    font-size: 12px;
+  }
+
+  .problem-page
+    .grid.grid-cols-3 {
+    grid-template-columns:
+      1fr;
+  }
+
+  .problem-page
+    .flex.flex-wrap.gap-3 {
+    gap: 8px;
+  }
+
+  .problem-page
+    .problem-editor-frame {
+    min-height: 360px;
+
+    height: 360px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-page *,
+  .problem-page *::before,
+  .problem-page *::after {
+    animation: none !important;
+
+    transition: none !important;
+  }
+}
+
+
+
+
+
+/* =========================================================
+   REMOVE GAP BELOW NEXUS NAVBAR
+========================================================= */
+
+.problem-page {
+  /*
+    Pull the problem workspace upward so its background
+    starts immediately below the navbar.
+  */
+  margin-top: -27px !important;
+
+  /*
+    Add the same amount back as internal padding so
+    the actual problem content stays in the same position.
+  */
+  padding-top: 45px !important;
+}
+
+
+
+/* =========================================================
+   LANGUAGE SELECT — KEEP ABOVE MONACO
+   ========================================================= */
+
+.problem-page .lg\:sticky .select {
+  position: relative;
+  z-index: 50;
+
+  flex: 0 0 auto;
+
+  height: 40px !important;
+  min-height: 40px !important;
+
+  width: 100%;
+
+  margin-bottom: 12px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+/* Native options must never become part of the layout */
+.problem-page .lg\:sticky .select option {
+  position: static !important;
+
+  display: block;
+
+  height: auto;
+
+  min-height: 0;
+
+  overflow: visible;
+}
+
+/* Monaco stays underneath the selector */
+.problem-page .problem-editor-frame {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+
+
+
+/* =========================================================
+   LANGUAGE DROPDOWN
+   ========================================================= */
+
+.language-dropdown {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+  z-index: 100;
+}
+
+/* Selected language */
+.language-dropdown-button {
+  width: 100%;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  background: #111c2d;
+  color: #e5e7eb;
+
+  border: 1px solid #34445c;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.language-dropdown-button:hover {
+  border-color: #6366f1;
+  background: #142033;
+}
+
+.language-arrow {
+  font-size: 16px;
+  color: #94a3b8;
+
+  transition: transform 0.2s ease;
+}
+
+.language-arrow.open {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   DROPDOWN MENU
+   ========================================================= */
+
+.language-dropdown-menu {
+  position: absolute;
+
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  background: #111c2d;
+
+  border: 1px solid #34445c;
+  border-radius: 10px;
+
+  padding: 5px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.25);
+
+  z-index: 1000;
+}
+
+
+/* =========================================================
+   DROPDOWN OPTIONS
+   ========================================================= */
+
+.language-dropdown-menu button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  padding: 11px 12px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #cbd5e1;
+
+  font-size: 14px;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.language-dropdown-menu button:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.language-dropdown-menu button.active {
+  background: #252b61;
+  color: #818cf8;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   TOP WORKSPACE BAR (PILL TABS SHELL + FAVORITE)
+   ========================================================= */
+
+.problem-page .problem-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+
+.problem-page .problem-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 36, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.problem-page .problem-tab {
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #8b98ab;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.problem-page .problem-tab:hover {
+  color: #e2e8f0;
+  background: rgba(45, 58, 82, 0.45);
+}
+
+.problem-page .problem-tab.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #665fff, #5148e8);
+  border-color: rgba(151, 147, 255, 0.35);
+  box-shadow: 0 6px 20px rgba(81, 72, 232, 0.35);
+}
+
+.problem-page .problem-favorite-btn {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 14.5px;
+  border-radius: 10px;
+}
+
+.problem-page .problem-favorite-btn.btn-warning {
+  color: #ffd66b;
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.problem-page .problem-description-text,
+.problem-page .problem-left-scroll p.problem-description-text {
+  color: var(--nexus-text-secondary);
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.problem-page .problem-left-scroll h2 {
+  font-size: 22px;
+}
+
+.problem-page .problem-left-scroll h3 {
+  font-size: 18px;
+}
+
+.problem-page .problem-left-scroll p,
+.problem-page .problem-left-scroll li,
+.problem-page .problem-left-scroll td,
+.problem-page .problem-left-scroll .textarea,
+.problem-page .problem-left-scroll .input,
+.problem-page .problem-left-scroll .select {
+  font-size: 15.5px;
+}
+
+.problem-page .problem-left-scroll .collapse-title {
+  font-size: 16px;
+}
+
+.problem-page .problem-left-scroll .text-sm,
+.problem-page .problem-result-drawer .text-sm {
+  font-size: 14.5px;
+}
+
+.problem-page .problem-left-scroll .text-xs,
+.problem-page .problem-result-drawer .text-xs {
+  font-size: 13.5px;
+}
+
+
+/* =========================================================
+   COMPACT EDITOR TOOLBAR + LANGUAGE DROPDOWN + DRAFT BANNER
+   ========================================================= */
+
+.problem-page .problem-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.problem-page .problem-editor-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.problem-page .problem-right-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(15, 23, 36, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.problem-page .problem-right-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.problem-page .problem-right-tab:hover {
+  color: #f1f5f9;
+  background: rgba(45, 58, 82, 0.45);
+}
+
+.problem-page .problem-right-tab.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #665fff, #5148e8);
+  border-color: rgba(151, 147, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(81, 72, 232, 0.3);
+}
+
+.problem-page .problem-right-tab-submission {
+  padding: 4px 8px 4px 12px;
+  cursor: default;
+}
+
+.problem-page .problem-right-tab-submission.active {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.45);
+}
+
+.problem-page .problem-right-tab-submission.status-accepted.active {
+  background: rgba(20, 83, 45, 0.35);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.problem-page .problem-right-tab-submission.status-wrong.active,
+.problem-page .problem-right-tab-submission.status-runtime_error.active,
+.problem-page .problem-right-tab-submission.status-compile_error.active,
+.problem-page .problem-right-tab-submission.status-error.active {
+  background: rgba(127, 29, 29, 0.35);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.problem-page .problem-right-tab-submission.status-tle.active,
+.problem-page .problem-right-tab-submission.status-pending.active {
+  background: rgba(120, 53, 15, 0.35);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.problem-page .problem-right-tab-select {
+  display: inline-flex;
+  align-items: center;
+  max-width: 210px;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.problem-page .problem-right-tab-close {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.problem-page .problem-right-tab-close:hover {
+  background: rgba(148, 163, 184, 0.22);
+  color: #ffffff;
+}
+
+.problem-page .problem-save-badge {
+  white-space: nowrap;
+}
+
+.problem-page .problem-editor-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.problem-page .problem-editor-toolbar h2 {
+  font-size: 21px;
+}
+
+.problem-page .problem-editor-toolbar .text-xs {
+  font-size: 13.5px;
+}
+
+.problem-page .problem-lang-btn {
+  height: 38px;
+  min-width: 118px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #101a2a;
+  color: #e6eaf2;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.problem-page .problem-lang-btn:hover:not(:disabled) {
+  border-color: rgba(99, 91, 255, 0.55);
+  background: #152135;
+}
+
+.problem-page .problem-lang-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.problem-page .problem-lang-caret {
+  font-size: 11px;
+  opacity: 0.75;
+  transition: transform 150ms ease;
+}
+
+.problem-page .problem-lang-caret.open {
+  transform: rotate(180deg);
+}
+
+.problem-page .problem-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 156px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0e1522;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+}
+
+.problem-page .problem-lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.problem-page .problem-lang-option:hover {
+  background: #182238;
+  color: #ffffff;
+}
+
+.problem-page .problem-lang-option.active {
+  background: #1e2752;
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+.problem-page .problem-lang-check {
+  width: 14px;
+  color: #818cf8;
+  font-weight: 700;
+}
+
+.problem-page .problem-draft-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 13px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  background: rgba(30, 58, 138, 0.16);
+  color: #bfdbfe;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.problem-page .problem-draft-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.problem-page .problem-draft-text strong {
+  color: #dbeafe;
+}
+
+.problem-page .problem-draft-dismiss {
+  background: transparent;
+  border: none;
+  color: #93c5fd;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.problem-page .problem-draft-dismiss:hover {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   TWO-COLUMN WORKSPACE SPLIT + PINNED EDITOR + DRAWER
+   ========================================================= */
+
+@media (min-width: 1024px) {
+  .problem-page > .problem-workspace-grid {
+    height: calc(100vh - 165px);
+    min-height: 620px;
+    max-height: 880px;
+  }
+
+  .problem-page .problem-left-card,
+  .problem-page .problem-right-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0 !important;
+  }
+
+  .problem-page .problem-left-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .problem-page .problem-right-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 22px;
+  }
+
+  .problem-page .problem-editor-frame {
+    flex: 1 1 0% !important;
+    min-height: 96px !important;
+    height: auto !important;
+  }
+
+  .problem-page .problem-result-drawer.is-open {
+    flex: 0 0 auto;
+    max-height: 42%;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .problem-page .problem-result-drawer.is-open.is-resized {
+    height: var(--result-drawer-height);
+    max-height: calc(100% - 105px);
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .problem-page .problem-editor-frame {
+    height: 420px !important;
+    min-height: 420px !important;
+    flex: none !important;
+  }
+
+  .problem-page .problem-result-drawer.is-open {
+    max-height: 360px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .problem-page .problem-result-drawer.is-open.is-resized {
+    height: var(--result-drawer-height);
+    max-height: 75vh;
+    min-height: 140px;
+  }
+}
+
+.problem-page .problem-right-card.w-screen.h-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  height: 100vh !important;
+  max-height: none !important;
+}
+
+.problem-page .problem-right-card.w-screen.h-screen .problem-right-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.problem-page .problem-right-card.w-screen.h-screen .problem-editor-frame {
+  flex: 1 1 0% !important;
+  min-height: 96px !important;
+  height: auto !important;
+}
+
+.problem-page .problem-right-card.w-screen.h-screen .problem-result-drawer.is-open {
+  flex: 0 0 auto;
+  max-height: 42%;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.problem-page .problem-right-card.w-screen.h-screen .problem-result-drawer.is-open.is-resized {
+  height: var(--result-drawer-height);
+  max-height: calc(100% - 105px);
+  min-height: 120px;
+}
+
+.problem-page .problem-workspace-grid.is-resizing-split,
+.problem-page .problem-code-pane.is-resizing {
+  user-select: none;
+}
+
+.problem-page .problem-workspace-grid.is-resizing-split .problem-editor-frame,
+.problem-page .problem-code-pane.is-resizing .problem-editor-frame {
+  pointer-events: none;
+}
+
+.problem-page .problem-split-resizer {
+  width: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.problem-page .problem-split-resizer-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+  transition: background 0.15s ease, width 0.15s ease, box-shadow 0.15s ease;
+}
+
+.problem-page .problem-split-resizer:hover .problem-split-resizer-bar,
+.problem-page .problem-split-resizer:focus-visible .problem-split-resizer-bar,
+.problem-page .problem-split-resizer.is-active .problem-split-resizer-bar {
+  width: 3px;
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.55);
+}
+
+.problem-page .problem-result-resizer {
+  height: 12px;
+  margin: 2px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: row-resize;
+  touch-action: none;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.problem-page .problem-result-resizer-bar {
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+  transition: background 0.15s ease, height 0.15s ease, box-shadow 0.15s ease;
+}
+
+.problem-page .problem-result-resizer:hover .problem-result-resizer-bar,
+.problem-page .problem-result-resizer:focus-visible .problem-result-resizer-bar,
+.problem-page .problem-result-resizer.is-active .problem-result-resizer-bar {
+  height: 3px;
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.55);
+}
+
+.problem-page .problem-result-drawer {
+  flex: 0 0 auto;
+  border-color: #29394e;
+  background: #0c1420;
+}
+
+.problem-page .problem-result-drawer.is-collapsed {
+  margin-top: 10px;
+}
+
+.problem-page .problem-result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #131d2d;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  flex-shrink: 0;
+}
+
+.problem-page .problem-result-drawer.is-collapsed .problem-result-bar {
+  border-bottom: none;
+}
+
+.problem-page .problem-result-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 0;
+}
+
+.problem-page .problem-result-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 15px;
+}
+
+.problem-page .problem-result-summary {
+  padding: 10px 14px;
+  background: rgba(19, 29, 45, 0.72);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.problem-page .problem-result-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.problem-page .problem-result-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.problem-page .problem-result-metrics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.problem-page .problem-result-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #0f1726;
+  border: 1px solid #243247;
+  font-size: 13.5px;
+  color: #e2e8f0;
+}
+
+.problem-page .problem-result-metric .metric-label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.problem-page .problem-result-view-btn {
+  margin-left: auto;
+}
+
+.problem-page .problem-result-cases {
+  padding: 12px 14px 14px;
+}
+
+.problem-page .problem-result-cases-header {
+  margin-bottom: 12px;
+}
+
+.problem-page .problem-result-case-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.problem-page .problem-result-case-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: #131d2d;
+  border: 1px solid #2a3a52;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.problem-page .problem-result-case-tab:hover {
+  background: #1a283d;
+  border-color: #3d5273;
+  color: #ffffff;
+}
+
+.problem-page .problem-result-case-tab.is-passed.is-active {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.14);
+}
+
+.problem-page .problem-result-case-tab.is-failed.is-active {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.14);
+}
+
+.problem-page .problem-result-case-card {
+  border-radius: 10px;
+  padding: 14px;
+  background: #0e1624;
+  border: 1px solid #28384c;
+}
+
+.problem-page .problem-result-case-card.is-passed {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.problem-page .problem-result-case-card.is-failed {
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+.problem-page .problem-result-case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.problem-page .problem-result-case-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.problem-page .problem-result-io-block + .problem-result-io-block {
+  margin-top: 10px;
+}
+
+.problem-page .problem-result-io-label {
+  font-size: 13.5px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.problem-page .problem-result-io-pre {
+  background: #080d16;
+  border: 1px solid #223044;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.problem-page .problem-code-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.problem-page .problem-code-pane.is-hidden {
+  display: none;
+}
+
+.problem-page .problem-submission-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.problem-page .problem-submission-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #0c1420;
+  border: 1px solid #28384c;
+}
+
+.problem-page .problem-submission-stat {
+  background: #0c1420;
+  border: 1px solid #223044;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.problem-page .problem-submission-code {
+  background: #080d16;
+  border: 1px solid #263348;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e6eaf2;
+  overflow-x: auto;
+  max-height: 460px;
+  overflow-y: auto;
+}
